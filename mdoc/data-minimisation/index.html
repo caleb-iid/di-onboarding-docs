@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-eg7oxifp"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>How mDoc does data minimisation | Digital Identity Onboarding</title><link rel="canonical" href="https://caleb-iid.github.io/di-onboarding-docs/mdoc/data-minimisation/"/><link rel="sitemap" href="/di-onboarding-docs/sitemap-index.xml"/><link rel="shortcut icon" href="/di-onboarding-docs/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.1.6"/><meta name="generator" content="Starlight v0.41.6"/><meta property="og:title" content="How mDoc does data minimisation"/><meta property="og:type" content="article"/><meta property="og:url" content="https://caleb-iid.github.io/di-onboarding-docs/mdoc/data-minimisation/"/><meta property="og:locale" content="en"/><meta property="og:description" content="One hash per element, filed under a namespace and signed once, and the reader who is allowed to stay anonymous while it asks."/><meta property="og:site_name" content="Digital Identity Onboarding"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="One hash per element, filed under a namespace and signed once, and the reader who is allowed to stay anonymous while it asks."/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/di-onboarding-docs/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/di-onboarding-docs/_astro/common.AZhANfmK.css"><script type="module" src="/di-onboarding-docs/_astro/page.C62bzHER.js"></script><style>.term:where(.astro-osgg53dg){display:inline;position:relative}.term-trigger:where(.astro-osgg53dg){all:unset;cursor:help;color:inherit;border-bottom:1px dotted var(--sl-color-accent)}.term-trigger:where(.astro-osgg53dg):hover,.term-trigger:where(.astro-osgg53dg):focus-visible,.term-trigger:where(.astro-osgg53dg)[aria-expanded=true]{color:var(--sl-color-accent-high);border-bottom-style:solid}.term-trigger:where(.astro-osgg53dg):focus-visible{outline:2px solid var(--sl-color-accent);outline-offset:2px;border-radius:2px}.term-card:where(.astro-osgg53dg){z-index:50;border:1px solid var(--sl-color-gray-5);background:var(--sl-color-bg-nav,var(--sl-color-bg));width:min(22rem,100vw - 2rem);color:var(--sl-color-text);font-size:var(--sl-text-sm);text-align:start;border-radius:.5rem;padding:.6rem .8rem;font-weight:400;line-height:1.5;display:block;position:absolute;top:calc(100% + .4rem);left:0;box-shadow:0 4px 16px #00000040}.term-card:where(.astro-osgg53dg)[hidden]{display:none}.term-card-title:where(.astro-osgg53dg){font-weight:600;display:block}.term-sense:where(.astro-osgg53dg){margin-top:.25rem;display:block}.term-sense:where(.astro-osgg53dg)[hidden]{display:none}.term-chip:where(.astro-osgg53dg){background:var(--sl-color-accent-low);color:var(--sl-color-accent-high);font-size:var(--sl-text-xs);white-space:nowrap;border-radius:999px;margin-inline-end:.5ch;padding:0 .4em}.term-ambiguity:where(.astro-osgg53dg){color:var(--sl-color-gray-3);font-size:var(--sl-text-xs);margin-top:.35rem;font-style:italic;display:block}.term-link:where(.astro-osgg53dg){font-size:var(--sl-text-xs);margin-top:.35rem;display:inline-block}.term-unresolved:where(.astro-osgg53dg){color:#fff;background:#c81e1e;border-radius:2px;padding:0 .25em;font-weight:600}
+</style><style>.mso-digests:where(.astro-qd6aocvi){overflow-x:auto}
+</style></head><body class="astro-eg7oxifp"><a class="sl-skip-link astro-lwz4fdfr" href="#_top">Skip to content</a><div class="page sl-flex astro-kfnxxqdv"><header class="header astro-kfnxxqdv"><div class="header astro-mfrsmhul"><div class="title-wrapper sl-flex astro-mfrsmhul"><a href="/di-onboarding-docs/" class="site-title sl-flex astro-nmrwprxz"><span class="astro-nmrwprxz" translate="no">Digital Identity Onboarding</span></a></div><div class="sl-flex print:hidden astro-mfrsmhul"><site-search class="astro-mfrsmhul astro-wst3evsl" data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-wst3evsl"><svg aria-hidden="true" class="astro-wst3evsl astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-wst3evsl" aria-hidden="true">Search</span><kbd class="sl-hidden md:sl-flex astro-wst3evsl" style="display: none;"><kbd class="astro-wst3evsl">Ctrl</kbd><kbd class="astro-wst3evsl">K</kbd></kbd></button><dialog style="padding:0" aria-label="Search" class="astro-wst3evsl"><div class="dialog-frame sl-flex astro-wst3evsl"><button data-close-modal class="sl-flex md:sl-hidden astro-wst3evsl">Cancel</button><div class="search-container astro-wst3evsl"><div id="starlight__search" class="astro-wst3evsl"></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/di-onboarding-docs/_astro/Search.astro_astro_type_script_index_0_lang.C69zJvj9.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group astro-mfrsmhul"><div class="sl-flex social-icons astro-mfrsmhul"></div><starlight-theme-select><label style="--sl-select-width: 6.25em" class="astro-mx37uabp"><span class="sr-only astro-mx37uabp">Select theme</span><svg aria-hidden="true" class="icon label-icon astro-mx37uabp astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><select autocomplete="off" class="astro-mx37uabp"><option value="dark" class="astro-mx37uabp">Dark</option><option value="light" class="astro-mx37uabp">Light</option><option value="auto" selected class="astro-mx37uabp">Auto</option></select><svg aria-hidden="true" class="icon caret astro-mx37uabp astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>
+	StarlightThemeProvider.updatePickers();
+</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden astro-kfnxxqdv" aria-label="Main"><starlight-menu-button class="print:hidden astro-lwy72jtq"><button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-lwy72jtq"><svg aria-hidden="true" class="open-menu astro-lwy72jtq astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg aria-hidden="true" class="close-menu astro-lwy72jtq astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg></button></starlight-menu-button><script type="module">var e=class extends HTMLElement{btn=this.querySelector(`button`);constructor(){super(),this.btn.addEventListener(`click`,()=>this.toggleExpanded());let e=this.closest(`nav`);e&&e.addEventListener(`keyup`,e=>this.closeOnEscape(e)),matchMedia(`(min-width: 50em)`).addEventListener(`change`,()=>this.setExpanded(!1))}setExpanded(e){this.setAttribute(`aria-expanded`,String(e)),document.body.toggleAttribute(`data-mobile-menu-expanded`,e),document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}toggleExpanded(){this.setExpanded(this.getAttribute(`aria-expanded`)!==`true`)}closeOnEscape(e){e.code===`Escape`&&(this.setExpanded(!1),this.btn.focus())}};customElements.define(`starlight-menu-button`,e);</script><div id="starlight__sidebar" class="sidebar-pane astro-kfnxxqdv"><div class="sidebar-content sl-flex astro-kfnxxqdv"><sl-sidebar-state-persist data-hash="0xn7deb" class="astro-44vvmkbu"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level astro-ac7tmugd"><li class="astro-ac7tmugd"><details open class="astro-ac7tmugd"><summary class="astro-ac7tmugd"><span class="group-label astro-ac7tmugd"><span class="large astro-ac7tmugd">The idea</span></span><svg aria-hidden="true" class="caret astro-ac7tmugd astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul class="astro-ac7tmugd"><li class="astro-ac7tmugd"><a href="/di-onboarding-docs/idea/what-is-a-digital-credential/" class="astro-ac7tmugd"><span class="astro-ac7tmugd">What is a digital credential?</span></a></li><li class="astro-ac7tmugd"><a href="/di-onboarding-docs/idea/showing-a-credential/" class="astro-ac7tmugd"><span class="astro-ac7tmugd">Showing a credential</span></a></li><li class="astro-ac7tmugd"><a href="/di-onboarding-docs/idea/getting-a-credential/" class="astro-ac7tmugd"><span class="astro-ac7tmugd">Getting a credential</span></a></li></ul></details></li><li class="astro-ac7tmugd"><details open class="astro-ac7tmugd"><summary class="astro-ac7tmugd"><span class="group-label astro-ac7tmugd"><span class="large astro-ac7tmugd">How it really works</span></span><svg aria-hidden="true" class="caret astro-ac7tmugd astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul class="astro-ac7tmugd"><li class="astro-ac7tmugd"><a href="/di-onboarding-docs/how-it-works/the-protocols-behind-the-story/" class="astro-ac7tmugd"><span class="astro-ac7tmugd">The protocols behind the story</span></a></li><li class="astro-ac7tmugd"><a href="/di-onboarding-docs/how-it-works/inside-an-sd-jwt-vc/" class="astro-ac7tmugd"><span class="astro-ac7tmugd">Inside an SD-JWT VC</span></a></li><li class="astro-ac7tmugd"><a href="/di-onboarding-docs/how-it-works/asking-precisely-dcql/" class="astro-ac7tmugd"><span class="astro-ac7tmugd">Asking precisely: DCQL</span></a></li><li class="astro-ac7tmugd"><a href="/di-onboarding-docs/how-it-works/key-binding/" class="astro-ac7tmugd"><span class="astro-ac7tmugd">Key binding</span></a></li><li class="astro-ac7tmugd"><a href="/di-onboarding-docs/how-it-works/issuance-for-real/" class="astro-ac7tmugd"><span class="astro-ac7tmugd">Issuance, for real</span></a></li><li class="astro-ac7tmugd"><a href="/di-onboarding-docs/how-it-works/whos-asking-certificates/" class="astro-ac7tmugd"><span class="astro-ac7tmugd">Who&#39;s asking? Certificates</span></a></li><li class="astro-ac7tmugd"><a href="/di-onboarding-docs/how-it-works/revocation-and-status/" class="astro-ac7tmugd"><span class="astro-ac7tmugd">Revocation and status</span></a></li></ul></details></li><li class="astro-ac7tmugd"><details open class="astro-ac7tmugd"><summary class="astro-ac7tmugd"><span class="group-label astro-ac7tmugd"><span class="large astro-ac7tmugd">mDoc, the other format</span></span><svg aria-hidden="true" class="caret astro-ac7tmugd astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul class="astro-ac7tmugd"><li class="astro-ac7tmugd"><a href="/di-onboarding-docs/mdoc/mdoc-and-the-mdl/" class="astro-ac7tmugd"><span class="astro-ac7tmugd">mDoc and the mDL</span></a></li><li class="astro-ac7tmugd"><a href="/di-onboarding-docs/mdoc/data-minimisation/" aria-current="page" class="astro-ac7tmugd"><span class="astro-ac7tmugd">How mDoc does data minimisation</span></a></li><li class="astro-ac7tmugd"><a href="/di-onboarding-docs/mdoc/over-oid4vp/" class="astro-ac7tmugd"><span class="astro-ac7tmugd">mDoc over OID4VP</span></a></li></ul></details></li><li class="astro-ac7tmugd"><details open class="astro-ac7tmugd"><summary class="astro-ac7tmugd"><span class="group-label astro-ac7tmugd"><span class="large astro-ac7tmugd">EUDI and the ARF</span><span class="sl-badge default small  astro-ac7tmugd astro-e75xyked">Next effort</span></span><svg aria-hidden="true" class="caret astro-ac7tmugd astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul class="astro-ac7tmugd"></ul></details></li><li class="astro-ac7tmugd"><details open class="astro-ac7tmugd"><summary class="astro-ac7tmugd"><span class="group-label astro-ac7tmugd"><span class="large astro-ac7tmugd">How iiDENTIFii does it</span><span class="sl-badge default small  astro-ac7tmugd astro-e75xyked">Next effort</span></span><svg aria-hidden="true" class="caret astro-ac7tmugd astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul class="astro-ac7tmugd"></ul></details></li><li class="astro-ac7tmugd"><details open class="astro-ac7tmugd"><summary class="astro-ac7tmugd"><span class="group-label astro-ac7tmugd"><span class="large astro-ac7tmugd">Reference</span></span><svg aria-hidden="true" class="caret astro-ac7tmugd astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul class="astro-ac7tmugd"><li class="astro-ac7tmugd"><a href="/di-onboarding-docs/reference/what-this-site-describes/" class="astro-ac7tmugd"><span class="astro-ac7tmugd">What this site describes</span></a></li><li class="astro-ac7tmugd"><a href="/di-onboarding-docs/reference/glossary/" class="astro-ac7tmugd"><span class="astro-ac7tmugd">Glossary</span></a></li><li class="astro-ac7tmugd"><a href="/di-onboarding-docs/reference/further-reading/" class="astro-ac7tmugd"><span class="astro-ac7tmugd">Further reading</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex astro-uqvsl5mm"><div class="social-icons astro-uqvsl5mm"></div><starlight-theme-select><label style="--sl-select-width: 6.25em" class="astro-mx37uabp"><span class="sr-only astro-mx37uabp">Select theme</span><svg aria-hidden="true" class="icon label-icon astro-mx37uabp astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><select autocomplete="off" class="astro-mx37uabp"><option value="dark" class="astro-mx37uabp">Dark</option><option value="light" class="astro-mx37uabp">Light</option><option value="auto" selected class="astro-mx37uabp">Auto</option></select><svg aria-hidden="true" class="icon caret astro-mx37uabp astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>
+	StarlightThemeProvider.updatePickers();
+</script></div></div></div></div></nav><div class="main-frame astro-kfnxxqdv"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-n56jsmcn"><aside class="right-sidebar-container print:hidden astro-n56jsmcn"><div class="right-sidebar astro-n56jsmcn"><div class="lg:sl-hidden astro-gfblfw2k"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-7be45ymb"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-7be45ymb"><details id="starlight__mobile-toc" class="astro-7be45ymb"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-7be45ymb"><span class="toggle sl-flex astro-7be45ymb">On this page<svg aria-hidden="true" class="caret astro-7be45ymb astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-7be45ymb"></span></summary><div class="dropdown astro-7be45ymb"><ul class="isMobile astro-vw4q2rsl" style="--depth: 0;"><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#_top" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">Overview</span></a></li><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#what-the-issuer-signs" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">What the issuer signs</span></a></li><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#a-hash-under-a-namespace-under-a-number" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">A hash under a namespace, under a number</span></a></li><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#the-same-goal-drawn-twice" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">The same goal, drawn twice</span></a></li><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#what-the-reader-is-handed" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">What the reader is handed</span></a></li><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#the-request-and-a-promise-about-what-happens-afterwards" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">The request, and a promise about what happens afterwards</span></a></li><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#reader-authentication-and-the-word-optional" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">Reader authentication, and the word optional</span></a></li><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#so-an-anonymous-reader-can-run-an-age-check" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">So an anonymous reader can run an age check</span></a></li><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#the-trust-that-only-runs-one-way" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">The trust that only runs one way</span></a></li><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#sources" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">Sources</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/di-onboarding-docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.BcSo_yiZ.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-gfblfw2k"><div class="sl-container astro-gfblfw2k"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-vw4q2rsl" style="--depth: 0;"><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#_top" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">Overview</span></a></li><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#what-the-issuer-signs" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">What the issuer signs</span></a></li><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#a-hash-under-a-namespace-under-a-number" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">A hash under a namespace, under a number</span></a></li><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#the-same-goal-drawn-twice" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">The same goal, drawn twice</span></a></li><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#what-the-reader-is-handed" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">What the reader is handed</span></a></li><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#the-request-and-a-promise-about-what-happens-afterwards" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">The request, and a promise about what happens afterwards</span></a></li><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#reader-authentication-and-the-word-optional" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">Reader authentication, and the word optional</span></a></li><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#so-an-anonymous-reader-can-run-an-age-check" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">So an anonymous reader can run an age check</span></a></li><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#the-trust-that-only-runs-one-way" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">The trust that only runs one way</span></a></li><li style="--depth: 0;" class="astro-vw4q2rsl"><a href="#sources" style="--depth: 0;" class="astro-vw4q2rsl"><span style="--depth: 0;" class="astro-vw4q2rsl">Sources</span></a></li></ul></nav></starlight-toc><script type="module" src="/di-onboarding-docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.Csloo1VZ.js"></script></div></div></div></aside><div class="main-pane astro-n56jsmcn"><main data-pagefind-body class="astro-eg7oxifp" lang="en" dir="ltr"><div class="content-panel astro-w42cpomu"><div class="sl-container astro-w42cpomu"><h1 id="_top" class="astro-vuafudzn">How mDoc does data minimisation</h1></div></div><div class="content-panel astro-w42cpomu"><div class="sl-container astro-w42cpomu"><div class="sl-markdown-content">
+<p>Four initials first, so that the rest of the page can use them without stopping.
+JavaScript Object Notation is JSON. A JSON Web Token, a JWT, is a piece of that
+with a signature over it. Selective Disclosure, SD, is the mechanism that lets a
+signed token give one field up and keep the rest sealed. And a Verifiable
+Credential, a VC, is what you have when the fields are claims about a person.</p>
+<p>This page assumes two others.
+<a href="/how-it-works/inside-an-sd-jwt-vc/">Inside an SD-JWT VC</a> is where a
+credential of the first kind was taken apart, and where you signed one yourself and
+watched a claim leave it. <a href="/mdoc/mdoc-and-the-mdl/">mDoc and the mDL</a> is where the
+second format arrived, with one data element out of a driving licence decoded
+beside one disclosure out of that credential. This page picks that element back up.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-the-issuer-signs">What the issuer signs</h2><a class="sl-anchor-link" href="#what-the-issuer-signs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What the issuer signs”</span></a></div>
+<p>The credential you took apart signs a flat array of hashes. One hash per claim,
+sorted so the order says nothing, and the claims themselves nowhere inside the
+signed part. mDoc gets to the same place through a structure with a name of its
+own, and that name is what the rest of this page hangs off.</p>
+<p>The standard is published by the International Organization for Standardization and
+the International Electrotechnical Commission, which is why it is written
+<a href="https://www.iso.org/standard/69084.html">ISO/IEC 18013-5</a>. Its clause 9.1.2.1 says
+what the structure is for:</p>
+<blockquote>
+<p>The purpose of issuer data authentication is to confirm that the mdoc data is
+issued by the issuing authority and that it has not changed since issuance.</p>
+</blockquote>
+<p>Clause 9.1.2.3 says how it does that. The issuing authority calculates a message
+digest for each data element present on the licence, puts all of the digests in the
+<span class="term astro-osgg53dg" data-term="mso"><button type="button" class="term-trigger astro-osgg53dg" aria-expanded="false">Mobile Security Object</button><span class="term-card astro-osgg53dg" role="note" hidden><span class="term-card-title astro-osgg53dg">Mobile Security Object (MSO)</span><span class="term-sense astro-osgg53dg" data-sense="default"><span class="term-sense-text astro-osgg53dg">The issuer-signed part of an mDoc. It holds a digest of every data element, which is how mDoc does data minimisation.</span></span><a class="term-link astro-osgg53dg" href="/reference/glossary/#mso">Glossary entry</a></span></span><script type="module">var e=0;function t(e){return e instanceof Element?e.closest(`.term`):null}function n(e){return e.querySelector(`.term-trigger`)}function r(e){return e.querySelector(`.term-card`)}function i(e){return n(e)?.getAttribute(`aria-expanded`)===`true`}function a(e){let t=e.closest(`[data-glossary-scope]`)?.getAttribute(`data-glossary-scope`),n=(t?e.querySelector(`.term-sense[data-sense="${CSS.escape(t)}"]`):null)??e.querySelector(`.term-sense[data-sense="default"]`);for(let t of e.querySelectorAll(`.term-sense`))t.hidden=t!==n}function o(e){r(e)?.setAttribute(`hidden`,``),n(e)?.setAttribute(`aria-expanded`,`false`)}function s(e){for(let t of document.querySelectorAll(`.term`))t!==e&&o(t)}function c(e){e.isConnected&&(s(e),a(e),r(e)?.removeAttribute(`hidden`),n(e)?.setAttribute(`aria-expanded`,`true`))}document.addEventListener(`pointerover`,n=>{if(n.pointerType!==`mouse`)return;let r=t(n.target);r&&(window.clearTimeout(e),e=window.setTimeout(()=>c(r),120))}),document.addEventListener(`pointerout`,n=>{if(n.pointerType!==`mouse`)return;let r=t(n.target);if(!r)return;let i=n.relatedTarget;i instanceof Node&&r.contains(i)||(window.clearTimeout(e),e=window.setTimeout(()=>o(r),220))}),document.addEventListener(`click`,e=>{let n=e.target instanceof Element?e.target.closest(`.term-trigger`):null;if(n){let e=t(n);e&&(i(e)?o:c)(e);return}e.target instanceof Element&&e.target.closest(`.term-card`)||s()}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&s()}),document.addEventListener(`focusin`,e=>{let n=t(e.target);s(n);let r=e.target instanceof Element?e.target.closest(`.term-trigger`):null;r&&r.matches(`:focus-visible`)&&n&&c(n)}),document.addEventListener(`focusout`,e=>{let n=t(e.target);if(!n)return;let r=e.relatedTarget;r instanceof Node&&n.contains(r)||o(n)});</script>, or MSO, and signs that object. One
+signature, over every hash at once, made once when the credential is issued and
+never made again.</p>
+<p>As on the page before this one, every clause number here is the second edition
+working draft’s rather than the published first edition’s, because the published
+edition is paywalled and this site did not buy it. The committee that owns the
+standard
+<a href="https://github.com/ISOWG10/ISO-18013/tree/main/Working%20Documents">publishes that draft in the open</a>.</p>
+<p>Clause 9.1.2.4 gives the object as six entries and an optional seventh:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/di-onboarding-docs/_astro/ec.w36nc.css"><script type="module" src="/di-onboarding-docs/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">MobileSecurityObject = {</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">"version" : tstr,               ; Version of the MobileSecurityObject</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">"digestAlgorithm" : tstr,       ; Message digest algorithm used</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">"valueDigests" : ValueDigests,  ; Digests of all data elements per namespace</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">"deviceKeyInfo" : DeviceKeyInfo,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">"docType" : tstr,               ; docType as used in Documents</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">"validityInfo" : ValidityInfo,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">? "status" : Status             ; MSO status</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="MobileSecurityObject = {    &quot;version&quot; : tstr,               ; Version of the MobileSecurityObject    &quot;digestAlgorithm&quot; : tstr,       ; Message digest algorithm used    &quot;valueDigests&quot; : ValueDigests,  ; Digests of all data elements per namespace    &quot;deviceKeyInfo&quot; : DeviceKeyInfo,    &quot;docType&quot; : tstr,               ; docType as used in Documents    &quot;validityInfo&quot; : ValidityInfo,    ? &quot;status&quot; : Status             ; MSO status}"><div></div></button></div></figure></div>
+<p>Two of those are worth a sentence before the third takes the rest of the page.
+<code dir="auto">deviceKeyInfo</code> holds the holder’s own public key, so the issuer’s one signature
+covers that key as well as the hashes, and clause 9.1.3 says why: the security
+objective of mdoc authentication is to prevent cloning. And the last line is second
+edition work rather than something a shipped licence carries. The revocation
+machinery it points at is unfinished in the draft, which still carries its editors’
+note to consider adding a verification procedure for it, so this page claims nothing
+about mdoc revocation at all.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="a-hash-under-a-namespace-under-a-number">A hash under a namespace, under a number</h2><a class="sl-anchor-link" href="#a-hash-under-a-namespace-under-a-number"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “A hash under a namespace, under a number”</span></a></div>
+<p><code dir="auto">valueDigests</code> is two maps deep, and clause 9.1.2.4 gives both:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">ValueDigests = {</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">+ NameSpace =&gt; DigestIDs</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">}</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">DigestIDs = {</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">+ DigestID =&gt; Digest</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="ValueDigests = {    + NameSpace => DigestIDs}DigestIDs = {    + DigestID => Digest}"><div></div></button></div></figure></div>
+<p>A hash is filed under a <span class="term astro-osgg53dg" data-term="namespace"><button type="button" class="term-trigger astro-osgg53dg" aria-expanded="false">namespace</button><span class="term-card astro-osgg53dg" role="note" hidden><span class="term-card-title astro-osgg53dg">namespace</span><span class="term-sense astro-osgg53dg" data-sense="default"><span class="term-sense-text astro-osgg53dg">The grouping an mDoc data element belongs to, such as org.iso.18013.5.1. A claims path into an mDoc is a namespace plus an element name.</span></span><a class="term-link astro-osgg53dg" href="/reference/glossary/#namespace">Glossary entry</a></span></span> and then under a number. It is the
+same namespace the page before this one met: clause 7.1 fixes <code dir="auto">org.iso.18013.5.1</code>
+for a licence’s own elements, and clause 8.3.1 makes the match exact and case
+sensitive.
+The outer map exists because one credential really can span more than one
+namespace. Clause 7.2.8 lets an issuing authority define its own by appending a
+country or region code, and its own example is the United States namespace,
+<code dir="auto">org.iso.18013.5.1.US</code>. The worked response in Annex D of the standard carries
+digests under two namespaces at once.</p>
+<p>The recipe under all this is the one you already ran. Clause 9.1.2.5:</p>
+<blockquote>
+<p>The input for the digest calculation shall be the IssuerSignedItemBytes element.
+Each IssuerSignedItem shall also contain an unpredictable random or pseudorandom
+value. This value shall be different for each IssuerSignedItem and shall have a
+minimum length of 16 bytes. The purpose of this value is to ensure that the digest
+value of the IssuerSignedItem by itself does not provide any information about its
+contents.</p>
+</blockquote>
+<p>Salt the thing, write it out, hash what you wrote out. The hash is over the bytes
+that get sent and not over the values inside them, which is why a holder keeps the
+issuer’s bytes rather than rebuilding them, on both sides of this comparison. The
+hash itself is the Secure Hash Algorithm, which the standard allows at three sizes,
+and the identifier for the size this licence was digested with is spelled <code dir="auto">SHA-256</code>,
+with a hyphen and capitals. The other format spells the same algorithm <code dir="auto">sha-256</code>.
+Nothing turns on it and everybody loses an afternoon to it once.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-same-goal-drawn-twice">The same goal, drawn twice</h2><a class="sl-anchor-link" href="#the-same-goal-drawn-twice"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The same goal, drawn twice”</span></a></div>
+<p>Everything above is the mechanism you already know with different furniture, and the
+difference is worth seeing rather than reading, because it is structural and
+therefore spatial. Both pictures below are of the same thing: where one claim’s hash
+sits inside the part an issuer signs. On the left is the format you took apart. On
+the right is this one.</p>
+<pre dir="ltr" class="mermaid">flowchart LR
+    subgraph s1 [&quot;the format you already know&quot;]
+        direction TB
+        t1[&quot;the signed token&quot;] --&gt; t2[&quot;one flat array of hashes&quot;]
+        t2 --&gt; t3[&quot;a hash&quot;]
+        t2 --&gt; t4[&quot;a hash&quot;]
+        t2 --&gt; t5[&quot;a hash with no claim behind it, if the issuer added decoys&quot;]
+    end
+    subgraph s2 [&quot;the format this page is about&quot;]
+        direction TB
+        m1[&quot;the signed security object&quot;] --&gt; m2[&quot;a namespace, such as org.iso.18013.5.1&quot;]
+        m1 --&gt; m3[&quot;another namespace, if the issuer defined one&quot;]
+        m2 --&gt; m4[&quot;a number, and the hash filed under it&quot;]
+        m2 --&gt; m5[&quot;a number, and the hash filed under it&quot;]
+        m3 --&gt; m6[&quot;a number, and the hash filed under it&quot;]
+    end</pre>
+<p>One list against one map of maps. The extra layer on the right is the namespace, and
+it is the whole structural difference: in the format you know a hash is one step from
+the signature, and here it is two. Everything else on the two pictures is the same
+idea in different clothes, including the part that matters most, which is that the
+signature is made once, over every hash, and showing less never involves making
+another one.</p>
+<p>The number in the second column is the one part with no counterpart at all, and it
+is not an accident of encoding. A hash in the first format is its own handle,
+because the array is flat and the receiver can simply look for a match. Here the
+element and its hash have to find each other across two structures, so each one
+carries a number: what clause 9.1.2.4 calls a digest identifier. That clause then
+asks the identifier to mean nothing:</p>
+<blockquote>
+<p>To prevent the MSO leaking information on what data elements are present on a
+specific mdoc, there should be no correlation between the Digest ID’s used for the
+same data element in the same namespace in different MSO’s.</p>
+</blockquote>
+<p>That is this format’s answer to a question the other one answers differently. Both
+have the problem that a signed list of hashes says how many things the credential
+holds. The format you know allows an issuer to pad the list with decoy hashes that
+have no claim behind them. This one defines no decoys and randomises the numbers
+instead, so that two licences cannot be lined up by asking which number the age
+answer sits at. Neither trick hides the count, and on this page the count is twelve.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-the-reader-is-handed">What the reader is handed</h2><a class="sl-anchor-link" href="#what-the-reader-is-handed"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What the reader is handed”</span></a></div>
+<p>Here is the whole map for the licence the page before this one opened. Twelve
+elements, twelve hashes, one namespace.</p>
+<pre class="mso-digests astro-qd6aocvi">&quot;valueDigests&quot;: {
+  &quot;org.iso.18013.5.1&quot;: {
+    3: h&#39;87B58E83FFA54E0C990598CC7734FF012E7DA454A398035A8E29C7E00292D125&#39;,
+    7: h&#39;3BFDF0978B00D27380412BCC8BA00F5D5906F6A6F03F05D7A610202E6B4E3184&#39;,
+    12: h&#39;DD352C69DD10885199CACD3132CB0516F3AD7A15D0F0F40EF0E10F0FA1DA8FBA&#39;,
+    19: h&#39;069A5391F5F413773362A2F744DDF93ADD64C7955079E8C39460E7EB537A7D91&#39;,
+    25: h&#39;1F11EC2E4A4F1C55ED27DBC14FF821842312B9922293008BC6F44BF2D5D8361F&#39;,
+    30: h&#39;89767B6D9266A8109F2EF907F2D252DC4A83B7AA3F33F97E8A5A0187FA240345&#39;,
+    41: h&#39;1BFA404C7236CAA7B2C70333FB5EBFF461BE228E9C023C3194C6A8301C0F7275&#39;,
+    54: h&#39;A3268E5D00E33C1C82E024A6DE61065CE9AF84B157730B3FDF0762CB4116DCBF&#39;,
+    63: h&#39;E6A147AE407CB9B76CE0A0E610E3753A6E6A8E92089018F79FDA31FA7F24523C&#39;,
+    71: h&#39;321DC0D58F0FB1D4D269E9D8F041465C83781928A2CECF09945553A4781067B0&#39;,
+    88: h&#39;D1B0C37BA8B3207F3797331D4B9DC00C90E85BC99A55050DDE0725BC69FFA3F2&#39;,
+    90: h&#39;645F98F26EDACA58F072423FFC970B6327FB1ECED42ACAB5B5279157C4C6B7D0&#39;
+  }
+}</pre>
+<p>The number on the left is the key, the value is the hash, and there is nothing else.
+A verifier that asked for one thing and got one thing receives this entire map with
+it, checks the single signature over it, and can then recompute exactly one of these
+twelve hashes: the one belonging to the element it was given. The other eleven stay
+what they look like here, which is noise.</p>
+<p>That is worth being concrete about, because it is the cost side of the mechanism.
+The signed object for this credential is 741 bytes. A response carrying only
+<code dir="auto">age_over_18</code> is 1 127 bytes and a response carrying all twelve elements is 2 464,
+so holding eleven elements back saves 1 337 bytes of element data and saves nothing
+whatever on the object. Minimisation here is subtraction from a fixed list, exactly
+as it is in the other format, and the list travels either way.</p>
+<p>One more thing follows from the shape, and clause 7.2.1 puts it in a note that is
+easy to read past: the presence column of the standard’s table of elements says
+which ones an mDL must carry, and it does not mean granting access to them is
+mandatory. Carried and disclosed are different words. Every element on the licence
+is digested into the object whether or not it is ever shown.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-request-and-a-promise-about-what-happens-afterwards">The request, and a promise about what happens afterwards</h2><a class="sl-anchor-link" href="#the-request-and-a-promise-about-what-happens-afterwards"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The request, and a promise about what happens afterwards”</span></a></div>
+<p>The other half of minimisation is the asking, and the request has a field in it that
+has no counterpart anywhere else on this site. Clause 8.3.2.1.2.1:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">NameSpaces = {</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">+ NameSpace =&gt; DataElements</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">}</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">DataElements = {</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">+ DataElementIdentifier =&gt; IntentToRetain</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">}</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">IntentToRetain = bool</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="NameSpaces = {    + NameSpace => DataElements}DataElements = {    + DataElementIdentifier => IntentToRetain}IntentToRetain = bool"><div></div></button></div></figure></div>
+<p>Every element a verifier asks for arrives with a boolean beside it saying whether
+the verifier means to keep the answer. That is not a hint. The same clause turns it
+into a requirement on the party that receives the data:</p>
+<blockquote>
+<p>The mdoc verifier shall not retain any data, including digests and signatures, or
+derived data received from the mdoc, except for data elements for which the
+IntentToRetain flag was set to true in the request. To retain is defined as “to
+store for a period longer than necessary to conduct the transaction in realtime”.</p>
+</blockquote>
+<p>A wire format that legislates what you may do with the data after the wire has gone
+quiet is unusual, and it is worth admiring before noticing the obvious. Clause 1
+scopes this standard to two interfaces: the one between the licence and the reader,
+and the one between the reader and the issuing authority. Whether a verifier honours
+the flag happens on neither of them.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="reader-authentication-and-the-word-optional">Reader authentication, and the word optional</h2><a class="sl-anchor-link" href="#reader-authentication-and-the-word-optional"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Reader authentication, and the word optional”</span></a></div>
+<p>There is a mechanism for a reader to say who it is, and it is the exact mirror of
+the one the issuer uses. Clause 9.1.4.3: a private key in the reader authenticates
+both the reader and the request, and the matching public key travels to the phone
+inside the request, in a certificate. What gets signed is this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">ReaderAuthentication = [</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">"ReaderAuthentication",</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">SessionTranscript,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">ItemsRequestBytes           ; Same as in mdoc request</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="ReaderAuthentication = [    &quot;ReaderAuthentication&quot;,    SessionTranscript,    ItemsRequestBytes           ; Same as in mdoc request]"><div></div></button></div></figure></div>
+<p>The session transcript in the middle is what makes the signature about this
+conversation and no other, so a recording of a legitimate request cannot be replayed
+at another counter. It is a good mechanism, and this site’s name for it is
+<span class="term astro-osgg53dg" data-term="reader-authentication"><button type="button" class="term-trigger astro-osgg53dg" aria-expanded="false">reader authentication</button><span class="term-card astro-osgg53dg" role="note" hidden><span class="term-card-title astro-osgg53dg">reader authentication</span><span class="term-sense astro-osgg53dg" data-sense="default"><span class="term-sense-text astro-osgg53dg">The mDoc term for the reader proving who it is. Optional under ISO 18013-5, which is why an unauthenticated age check is possible.</span></span><a class="term-link astro-osgg53dg" href="/reference/glossary/#reader-authentication">Glossary entry</a></span></span>.</p>
+<p>Now the part that decides the rest of the page. The standard says three separate
+times that using it is a choice. Clause 6.3.3, on which security mechanisms have to
+be implemented for a presentation in person:</p>
+<blockquote>
+<p>mdoc reader authentication is optional for device retrieval</p>
+</blockquote>
+<p>Annex B.1.1, which is where the certificate profiles are normative, exempts this one
+and the online equivalent: the profiles are mandatory except for those two, which are
+recommended. And clause 7.2.1 puts a limit on how far a licence may go the other way:</p>
+<blockquote>
+<p>An mDL may require mdoc reader authentication (see 9.1.4) before releasing data
+elements not marked as mandatory in Table 5. An mDL shall not require mdoc reader
+authentication as a precondition for returning any of the mandatory data elements.</p>
+</blockquote>
+<p>Read that twice, because it is the sentence this fact usually gets quoted for and it
+does not say what it is usually taken to say. It protects the eleven elements the
+table marks
+mandatory, which include the date of birth and the portrait. The age attestation is
+not one of the mandatory ones: <code dir="auto">age_over_18</code> is optional in that same table, which
+is why this credential has twelve elements rather than eleven. So a licence is
+within the standard if it demands an identified reader before answering an age
+question, and equally within it if it does not. The note under that clause explains
+the intent, which is that a holder can always use their licence as a licence:</p>
+<blockquote>
+<p>The intention of these requirements is that the mDL holder is always able to use
+the mDL as a driving licence if the mDL holder chooses to do that, including if an
+mDL reader does not use mdoc reader authentication.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="so-an-anonymous-reader-can-run-an-age-check">So an anonymous reader can run an age check</h2><a class="sl-anchor-link" href="#so-an-anonymous-reader-can-run-an-age-check"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “So an anonymous reader can run an age check”</span></a></div>
+<p>Put the two facts together and the result is plain. A liquor store can put a reader
+on its counter, ask a phone over Bluetooth whether its owner is over eighteen, get
+back an answer the issuing authority signed, and never once say who it is. Nothing in
+ISO/IEC 18013-5 forbids that, no part of the exchange fails because of it, and the
+holder’s own software has no certificate to check because none was sent. If the
+licence has been issued with an age attestation on it and its owner agrees to the
+question, the answer goes.</p>
+<p>That is not a hole somebody left open, and it is not the clause above working
+either: that clause is about the mandatory elements and the age attestation is not
+one of them. What is working is the plainer fact underneath it. Clause 6.3.3 makes
+the mechanism optional in the first place, and the note under 7.2.1 says what that
+kind of optionality is for, which is that a holder should always be able to use
+their licence as a licence rather than only in front of enrolled readers. But the
+cost is real and it is worth naming precisely, because a reader who is protected
+from a weakness cannot reason about it.</p>
+<p>What survives is more than nothing. Clause 6.3.3 requires issuer data
+authentication, session encryption and mdoc authentication for every presentation in
+person, so the answer really was signed by the issuing authority, the channel really
+is encrypted, and the phone really did prove the credential is its own rather than a
+copy. Bluetooth’s own pairing is not what does any of that: clause 8.3.3.1.1.1 says
+neither side may require Bluetooth secure connections, because the security of the
+data is clause 9’s business rather than the radio’s.</p>
+<p>What is missing is one direction of one thing. The store learns that a government
+says its customer is over eighteen. The customer learns nothing whatever about the
+store, and their phone has nothing to log except that something asked.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-trust-that-only-runs-one-way">The trust that only runs one way</h2><a class="sl-anchor-link" href="#the-trust-that-only-runs-one-way"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The trust that only runs one way”</span></a></div>
+<p>The asymmetry is in the certificates, and it is structural rather than accidental.</p>
+<p>To check the issuer’s signature at all, a reader has to hold the right root
+certificate: clause 6.3.3 says an mDL reader needs access to the issuing authority
+certificate authority root certificate, the <span class="term astro-osgg53dg" data-term="iaca"><button type="button" class="term-trigger astro-osgg53dg" aria-expanded="false">IACA</button><span class="term-card astro-osgg53dg" role="note" hidden><span class="term-card-title astro-osgg53dg">IACA</span><span class="term-sense astro-osgg53dg" data-sense="default"><span class="term-sense-text astro-osgg53dg">A root certificate authority in the mDoc world. Each issuing authority has its own, self-signed. A reader must hold the right one to validate a document signer.</span></span><a class="term-link astro-osgg53dg" href="/reference/glossary/#iaca">Glossary entry</a></span></span>, and Annex B.1.1 makes
+that root the one that issues the document signer certificates the licence’s
+signature chains to. Annex B.1.2 makes it self-signed on purpose, for optimised
+performance and maximum cross-border interoperability, so there is nothing above it.
+There is also not one of them: every issuing authority has its own, and how a reader
+comes by the right ones is a real problem this page is not the place for.</p>
+<p>Now the other direction. Annex B.1.7 is the profile for a reader’s own certificate,
+and the note against the issuer field of that profile says that the certificate
+authority above it, and the manner in which it is trusted by an mDL, is outside the
+scope of the document. Clause 9.3.4 says the same thing from the other end: it is
+the issuing authority’s responsibility to establish trust in the anchors used to
+validate reader certificates. So even the optional mechanism arrives without a
+trust model attached. A licence that wanted to insist on identified readers would
+first have to decide, itself, which readers count.</p>
+<p>The European Union’s
+<a href="https://github.com/eu-digital-identity-wallet/architecture-and-reference-framework">Architecture and Reference Framework</a>
+decides it for them, and it decides the optionality above with it.</p>
+<aside aria-label="Who says so" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Who says so</p><div class="starlight-aside__content"><p>On this point the two documents this site sets beside each other disagree flatly,
+and it is not a difference of emphasis.</p><p>ISO/IEC 18013-5 makes reader authentication optional, in clause 6.3.3 and again in
+Annex B.1.1, and leaves the trust anchor for it out of scope. The European Union’s
+Architecture and Reference Framework goes the other way: it has the relying party
+authenticate itself in every transaction (RPA_03), and it fixes where the roots that
+make that checkable come from (RPA_04). Under one document an anonymous reader is
+ordinary; under the other it is not allowed.</p><p>Which one applies to a given deployment is a question about the deployment. Both are
+listed, with the version and date this site read, on
+<a href="/reference/what-this-site-describes/">What this site describes</a>.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="sources">Sources</h2><a class="sl-anchor-link" href="#sources"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Sources”</span></a></div>
+<ul>
+<li><strong>ISO/IEC 18013-5</strong>, first edition, published 30 September 2021.
+<a href="https://www.iso.org/standard/69084.html">iso.org</a>
+Paywalled, and not bought for this site.</li>
+<li>The <strong>second edition working draft</strong>, published in the open by the committee that
+owns the standard.
+<a href="https://github.com/ISOWG10/ISO-18013/tree/main/Working%20Documents">github.com</a>
+Clauses 1, 6.3.3, 7.1, 7.2.1, 7.2.8, 8.3.2, 8.3.3, 9.1.2, 9.1.3, 9.1.4 and 9.3.4,
+and Annex B, are the ones this page leans on, and every clause number above is
+this draft’s.</li>
+<li>The <strong>Architecture and Reference Framework</strong> of the European Union’s identity
+wallet, version 3.0.0, tag <code dir="auto">c64f2cb</code>, released 23 July 2026.
+<a href="https://github.com/eu-digital-identity-wallet/architecture-and-reference-framework">github.com</a>
+Requirements RPA_03 and RPA_04, for the one place this page sets it against the
+standard above.</li>
+<li>Every version and date above, and what it costs that the standard itself was not
+bought, is on
+<a href="/reference/what-this-site-describes/">What this site describes</a>.</li>
+</ul></div><footer class="sl-flex astro-4dv774ol"><div class="meta sl-flex astro-4dv774ol"></div><div class="pagination-links print:hidden astro-zumwlh5w" dir="ltr"><a href="/di-onboarding-docs/mdoc/mdoc-and-the-mdl/" rel="prev" class="astro-zumwlh5w"><svg aria-hidden="true" class="astro-zumwlh5w astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span class="astro-zumwlh5w">Previous<br class="astro-zumwlh5w"><span class="link-title astro-zumwlh5w">mDoc and the mDL</span></span></a><a href="/di-onboarding-docs/mdoc/over-oid4vp/" rel="next" class="astro-zumwlh5w"><svg aria-hidden="true" class="astro-zumwlh5w astro-axkz46my" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span class="astro-zumwlh5w">Next<br class="astro-zumwlh5w"><span class="link-title astro-zumwlh5w">mDoc over OID4VP</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
